@@ -40,6 +40,8 @@ dotnet build mods/CustomRules/CustomRules.csproj -c Release -t:PackThunderstore
 # -> dist/caligola-CustomRules-1.0.0.zip
 
 build-all.cmd   # every mod -> dist/ (no deploy)
+deploy-dev.cmd  # build every mod (or the named ones) into the profile's plugins as <Team>-<Mod>-dev
+remove-dev.cmd  # delete those -dev folders from the profile again
 ```
 
 - **Try it locally like a user would:** Thunderstore Mod Manager → *Settings* → *Import local mod* → pick the zip. (Delete the `-dev` folder first, or the mod loads twice.)

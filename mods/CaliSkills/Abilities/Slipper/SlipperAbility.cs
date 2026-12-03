@@ -13,7 +13,7 @@ namespace CaliSkills.Abilities.Slipper;
 /// Mom slipper: an instant ability (the slime stays a slime and keeps moving; it only looks like the grenade throw, see
 /// <see cref="SlipperVisuals"/>).
 /// - Holding: speed × <see cref="SlipperSettings.SpeedBoost"/>, an intimidating aura (<see cref="SlipperAura"/>: other
-///   slimes can't walk into it; moving towards someone inside it pushes them away, white hole style). The hold time
+///   slimes can't walk into it; moving towards someone inside it pushes them away, as hard anywhere in it). The hold time
 ///   sets the tier (<see cref="TierAt"/>). The cooldown timer is pinned to 0.
 /// - Released: the slipper is thrown where the player aims (else movement, else facing), falls a little
 ///   (<see cref="SlipperSettings.ThrowGravity"/>) and sticks to the first platform it hits, moving with it. Players it
@@ -240,7 +240,7 @@ public class SlipperAbility : AbilityMonoBehaviour
     }
 
     /// <summary>
-    /// Moving towards players inside the aura pushes them away: white hole style, stronger the closer they are (slimes
+    /// Moving towards players inside the aura pushes them away, <see cref="SlipperSettings.AuraPush"/> anywhere in it (slimes
     /// on a platform slide along it, or leave it when pushed off it).
     /// </summary>
     private void PushAway(Fix dt)
@@ -263,9 +263,7 @@ public class SlipperAbility : AbilityMonoBehaviour
             if (target.GetComponent<Ability>() is Ability form && form != null && !form.isPushable)
                 continue;
             Vec2 away = distance > (Fix)0.01f ? offset / distance : Vec2.NormalizedSafe(motion);
-            Fix x = Fix.Max(distance, reach * (Fix)0.3f);
-            Fix strength = push * reach * reach / (x * x);
-            PushPlayer(target.gameObject, away, away * (strength * dt));
+            PushPlayer(target.gameObject, away, away * (push * dt));
         }
     }
 

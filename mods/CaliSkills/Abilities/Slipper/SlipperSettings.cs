@@ -14,10 +14,10 @@ internal static class SlipperSettings
 
     [Category("Holding")]
     [Description("Radius of the intimidating aura, in slime radii.")]
-    public static float AuraRadius = 14f;
+    public static float AuraRadius = 12f;
 
     [Category("Holding")]
-    [Description("How hard the aura pushes players away when the holder moves towards them (white hole style: stronger closer in).")]
+    [Description("How hard the aura pushes players away when the holder moves towards them (the same anywhere in the aura).")]
     public static float AuraPush = 120f;
 
     [Category("Holding")]
