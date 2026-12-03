@@ -209,10 +209,17 @@ internal static class MapLoaderBridge
         _footballShown = football;
 
         List<int> picked = Enumerable.Range(0, _allUuids.Length).Where(i => FootballMaps.IsFootballMap(_allUuids[i]) == football).ToList();
-        // Online, Map Loader can't host with an empty list: keep every map (with "Deactivate custom maps" on, the game's
-        // own levels are played anyway; off, the football maps are played without the mode).
-        if (picked.Count == 0 && !football && GameLobby.isOnlineGame)
+        // Online, Map Loader can't host with an empty list (starting the match picks the next map from it and throws an
+        // index error): keep every map. Football with no football map: played on those maps without goals; normal
+        // matches with only football maps: "Deactivate custom maps" on plays the game's own levels anyway, off plays the
+        // football maps without the mode.
+        if (picked.Count == 0 && GameLobby.isOnlineGame)
+        {
             picked = Enumerable.Range(0, _allUuids.Length).ToList();
+            if (football)
+                Plugin.Log.LogWarning($"Map Loader: no football map among its {_allUuids.Length} maps (the Football Field " +
+                                      "map is copied into BepInEx/plugins/Maps at start-up): football is played on the other maps, without goals.");
+        }
 
         Array zips = Array.CreateInstance(_allZips.GetType().GetElementType(), picked.Count);
         for (int i = 0; i < picked.Count; i++)

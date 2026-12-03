@@ -62,8 +62,54 @@ public class ChadVisuals : MonoBehaviour
         NothingPersonalVisuals.SpawnSmokeCloud(feet, 0.7f * (float)slime.body.fixtrans.Scale, 0.4f);
     }
 
+    private AudioSource _song;
+    private bool _songOn;
+
+    /// <summary>
+    /// Aura farm's song: starts from the beginning when the aura does, stops with it, loops if the aura lasts longer
+    /// than the song (a longer AuraDuration). Paused with the game. Master × sound effects volume. Audio only.
+    /// </summary>
+    private void UpdateSong()
+    {
+        SlimeController caster = _ability.Caster;
+        bool on = _ability.IsShining && caster != null && !caster.IsDestroyed && ChadSkill.AuraSong != null;
+        if (on && _song == null)
+        {
+            _song = gameObject.AddComponent<AudioSource>();
+            _song.clip = ChadSkill.AuraSong;
+            _song.loop = true;
+            _song.playOnAwake = false;
+        }
+        if (_song == null)
+            return;
+        AudioManager audio = AudioManager.Get();
+        _song.volume = audio != null ? audio.currentMasterVolume * audio.sfxVolume : 1f;
+        if (on && !_songOn)
+        {
+            _song.time = 0f;
+            _song.Play();
+        }
+        else if (!on && _songOn)
+        {
+            _song.Stop();
+        }
+        _songOn = on;
+        if (!on)
+            return;
+        if (GameSessionHandler.GameIsPaused)
+        {
+            if (_song.isPlaying)
+                _song.Pause();
+        }
+        else if (!_song.isPlaying)
+        {
+            _song.UnPause();
+        }
+    }
+
     private void LateUpdate()
     {
+        UpdateSong();
         SlimeController slime = _ability.Caster;
         bool alive = slime != null && !slime.IsDestroyed && slime.isActiveAndEnabled && slime.spriteRen != null;
         bool chad = alive && _ability.InMode && ChadSkill.ThrowerAnimations != null;
@@ -259,6 +305,8 @@ public class ChadVisuals : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (_song != null)
+            _song.Stop();
         if (_root != null)
             Destroy(_root);
     }

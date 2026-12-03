@@ -144,7 +144,8 @@ public class FanAbility : AbilityMonoBehaviour
     }
 
     private bool CasterUsable() =>
-        _caster != null && !_caster.IsDestroyed && _caster.isActiveAndEnabled && !_caster.isInAbility && _player.IsAlive;
+        _caster != null && !_caster.IsDestroyed && _caster.isActiveAndEnabled && !_caster.isInAbility && _player.IsAlive &&
+        !Core.Interrupt.IsLocked(_caster); // a chicken / slipping on a banana: whatever was going on stops
 
     /// <summary>Back to a slime (also when the caster died or vanished).</summary>
     private void Stop()

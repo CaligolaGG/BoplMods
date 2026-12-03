@@ -37,6 +37,8 @@ internal sealed class ChickenCurse : MonoUpdatable
     {
         if (duration <= Fix.Zero || Chad.ChadPatches.BlocksCurse(slime))
             return;
+        // Whatever it was doing stops first: an ability form ends (the slime is back), Run is stopped.
+        Core.Interrupt.StopAll(slime);
         if (_instance == null)
             _instance = new GameObject("CaliSkills.ChickenCurse").AddComponent<ChickenCurse>();
         _instance.Add(slime, duration);

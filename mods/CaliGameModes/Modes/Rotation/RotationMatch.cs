@@ -13,7 +13,8 @@ namespace CaliGameModes.Modes.Rotation;
 /// the spawn point farthest from the other slimes, and its killer (another team) gets a point. A death with no such
 /// killer (water, out of the map, own weapon...) goes to whoever of another team knocked the slime in the last few
 /// seconds (<see cref="KnockTracker"/>); with nobody to blame it's a suicide: every player of the other teams gets a
-/// point. A slime that comes back is invulnerable for <see cref="RespawnImmunity"/> once its revive animation ends.
+/// point. A slime that comes back can't die at all for <see cref="RespawnImmunity"/> from the moment it reappears (spawn
+/// animation included; water, black holes and the map's edge too: <see cref="IsImmune"/>, checked by Respawning).
 /// Once every player is out
 /// of abilities (every slot lost: <see cref="AbilityMaxUseRule.HasAbilitiesLeft"/>), the round ends a moment later and
 /// the team with the highest score wins it (a tie at the top: every tied team does).
@@ -27,13 +28,13 @@ internal sealed class RotationMatch : MonoUpdatable, IRespawnMatch
     /// <summary>Time between the last ability used up and the end (its effect can still kill someone).</summary>
     private static readonly Fix EndDelay = (Fix)1.5f;
 
-    /// <summary>Invulnerability after a respawn, from the end of the revive animation.</summary>
-    private static readonly Fix RespawnImmunity = Fix.One;
+    /// <summary>Immortality after a respawn, from the moment the slime reappears (never over before its spawn animation is).</summary>
+    private static readonly Fix RespawnImmunity = (Fix)3L;
 
     /// <summary>Our own invulnerability bit (the game's revive uses 4, Nothing Personal Kid 1&lt;&lt;10, Chad 1&lt;&lt;11).</summary>
     private const uint ImmunityMask = 1u << 12;
 
-    /// <summary>Players killed and not yet back (their revive animation ends with SlimeController.Spawn).</summary>
+    /// <summary>Players killed and not yet back (the revive puts them back with SlimeController.ReSpawn).</summary>
     private readonly HashSet<int> _reviving = new();
 
     /// <summary>Respawn invulnerability left per player id (sorted: same order on every machine).</summary>
@@ -158,8 +159,11 @@ internal sealed class RotationMatch : MonoUpdatable, IRespawnMatch
         }
     }
 
-    /// <summary>A slime finished spawning: after a respawn, it's invulnerable for a moment.</summary>
-    private void OnSpawned(SlimeController slime)
+    /// <summary>
+    /// A killed slime reappears (ReSpawn, right inside the kill; its spawn animation follows, during which the game
+    /// itself no longer protects it): it can't die for <see cref="RespawnImmunity"/>.
+    /// </summary>
+    private void OnRespawned(SlimeController slime)
     {
         if (!_reviving.Remove(slime.playerNumber) || RespawnImmunity <= Fix.Zero)
             return;
@@ -179,7 +183,8 @@ internal sealed class RotationMatch : MonoUpdatable, IRespawnMatch
             Fix left = _immune[id] - simDeltaTime;
             SlimeController slime = _immuneSlime[id];
             bool present = slime != null && !slime.IsDestroyed;
-            if (left > Fix.Zero && present)
+            // Not over before the spawn animation is.
+            if (present && (left > Fix.Zero || !slime.hasSpawned))
             {
                 _immune[id] = left;
                 continue;
@@ -191,10 +196,24 @@ internal sealed class RotationMatch : MonoUpdatable, IRespawnMatch
         }
     }
 
-    [HarmonyPatch(typeof(SlimeController), nameof(SlimeController.Spawn))]
-    private static class SpawnPatch
+    /// <summary>
+    /// Whether <paramref name="body"/> (a slime, or the ability form it's in) belongs to a slime still in its respawn
+    /// immortality: nothing kills it, not even what ignores invulnerability (water, black holes, the map's edge).
+    /// </summary>
+    public bool IsImmune(PlayerCollision body)
     {
-        private static void Postfix(SlimeController __instance) => Current?.OnSpawned(__instance);
+        if (_immuneSlime.Count == 0 || body == null)
+            return false;
+        SlimeController slime = body.GetComponent<SlimeController>();
+        if (slime == null && body.GetComponent<Ability>() is Ability form && form != null)
+            slime = form.GetSlimeController();
+        return slime != null && _immuneSlime.TryGetValue(slime.playerNumber, out SlimeController immune) && immune == slime;
+    }
+
+    [HarmonyPatch(typeof(SlimeController), nameof(SlimeController.ReSpawn))]
+    private static class RespawnPatch
+    {
+        private static void Postfix(SlimeController __instance) => Current?.OnRespawned(__instance);
     }
 
     public override void UpdateSim(Fix simDeltaTime)

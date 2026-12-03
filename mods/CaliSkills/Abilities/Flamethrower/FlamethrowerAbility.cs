@@ -112,7 +112,8 @@ public class FlamethrowerAbility : AbilityMonoBehaviour
     }
 
     private bool CasterUsable() =>
-        _caster != null && !_caster.IsDestroyed && _caster.isActiveAndEnabled && !_caster.isInAbility && _player.IsAlive;
+        _caster != null && !_caster.IsDestroyed && _caster.isActiveAndEnabled && !_caster.isInAbility && _player.IsAlive &&
+        !Core.Interrupt.IsLocked(_caster); // a chicken / slipping on a banana: whatever was going on stops
 
     private void Stop()
     {

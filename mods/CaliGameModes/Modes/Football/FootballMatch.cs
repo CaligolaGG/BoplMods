@@ -49,6 +49,8 @@ internal sealed class FootballMatch : MonoUpdatable, IRespawnMatch
 
     public Vec2 RespawnPosition(Player player) => _map.PlayerRespawn;
 
+    public bool IsImmune(PlayerCollision body) => false;
+
     public void OnKilled(Player victim, int killerId)
     {
     }

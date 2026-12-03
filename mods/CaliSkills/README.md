@@ -70,7 +70,7 @@ Throw a **potion**, aimed and charged like the Grenade.
 Hold to **load a charge** for up to **3 seconds**, then release to **dash** where you aim.
 
 - While loading, you hang in place like the Meteor, pointing where you aim, shaking and growing up to **50% bigger**. A line shows how far you'll go.
-- The longer you load, the **further** you dash and the **harder** you hit. At a full charge you launch by yourself.
+- The longer you load, the **further** you dash and the **harder** you hit. The charge is full after **2 seconds**; you can keep holding it up to **4 seconds** in all, then you launch by yourself.
 - Every player in your path is **knocked away**. If they then slam into a platform fast enough, they're **squashed**.
 - Flying things in your path (arrows, grenades...) are knocked away too. A platform in the way stops you and you stick to it, but it gets knocked too: it's pushed along your dash and shakes, harder the more you charged.
 - Cooldown: **4 seconds**, from the end of the dash.
@@ -81,7 +81,7 @@ Become the **muscly slime** from the Throw ability until you've used all three m
 
 - **Slam** (first button): the Throw ability's opening jump and ground grab: on a platform, a short wind-up and a hard hit; in the air, a straight dive down. Anyone **under you is squashed**.
 - **Charge** (second button): a short dash sideways, towards the side you're moving (A/D or left stick) or else facing: along the platform you're stuck to (walls and ceilings too), straight across in the air. Every slime you run through is **stunned** for **1.25 seconds**: it can't move, jump or use abilities, but keeps flying or sliding with the speed it had.
-- **Aura farm** (third button): you **shine** for **1 second**: invincible and immune to knockback, ragdolls, stuns and the chicken curse. While shining you also **reflect** projectiles (sent back faster than they came), beams and the Blink gun / Growth ray / Shrink ray rays (they become yours), **push smoke away**, turn any **black hole** you touch into a **white hole**, and **reveal invisible slimes** nearby.
+- **Aura farm** (third button): you **shine** for **1 second**: invincible and immune to knockback, ragdolls, stuns and the chicken curse. While shining you also **reflect** projectiles (sent back faster than they came), beams and the Blink gun / Growth ray / Shrink ray rays (they become yours), **push smoke away**, turn any **black hole** you touch into a **white hole**, and **reveal invisible slimes** nearby. A song plays while you shine.
 - Chad mode has no time limit: it ends once all three moves are used. Cooldown: **3 seconds**, from the end.
 
 ### Flamethrower
@@ -95,9 +95,34 @@ Hold the button to throw **flames** in a cone where you aim (mouse or right stic
 - **With a grappling hook**: if you're hooked to a platform while you fire, the flames run down the rope to it, however long the rope is: it **catches fire** where the hook is (normal maps) or **melts** (ice maps).
 - Cooldown: **3 seconds** (1.5 on space maps), from when the flames stop.
 
+### Banana peel
+
+Press to drop a **banana peel** (a quick grenade throw motion: it can't be held in hand). It goes on the platform you're standing on, whichever side of it you're on (upside down too). In the air it falls and sticks to the first platform it lands on. It stays there, moving with the platform.
+
+- Anyone who touches it **slips** (with a slip sound): whatever they were doing stops (an ability form ends, a grappling hook rope lets go), and for **1.5 seconds** they spin around twice and slide on the way they were going. Meanwhile they can't move, jump or use abilities.
+- While spinning, a slipping player **knocks away** anyone they bump into, like a pinball hit (once per player per slip).
+- **You too**: once you've stepped off your own peel, you can slip on it as well (the host can turn this off).
+- The peel is gone once someone slipped on it. You only have **one** peel at a time: dropping a new one removes the old one.
+- Cooldown: **1 second**.
+
+### Mom slipper
+
+Hold to pick up **the slipper** (the grenade throw pose), release to throw it where you aim.
+
+- While you hold it you **keep moving**, **10% faster**, with an **intimidating aura** (grey circle) around you: other players can't walk into it (movement abilities like a dash still get in), and walking towards someone inside it **pushes them away**.
+- The longer you hold it, the worse the hit. The slipper (held up over your head, like the Wooden Bat) changes color at each step and flashes faster and faster as the next one gets close (it stops flashing once red):
+  1. **blue** (0–1 s): knocks players back;
+  2. **green** (1–3 s): stuns them;
+  3. **yellow** (3–5 s): kills them;
+  4. **orange** (5–15 s): kills them, and a **small explosion** where it first hits;
+  5. **red** (15 s and more): an **enormous explosion** (it can't hurt you).
+- The slipper **sticks to the first wall it hits** and stays there, moving with it. To use the skill again you must **go and touch it**. If it falls into the water or off the map, it's **lost** for the rest of the round.
+- Interrupted while holding it (an ability form, a chicken, a banana...), you drop it, harmless.
+- Cooldown: **4 seconds**, from the throw (and the slipper must be back in your hand).
+
 ## Show hitboxes
 
-With CustomRules, the host can tick **Show hitboxes** in the abilities window: the hidden hitboxes of Chad mode (slam, charge, shining area), Charge (the dash), the Flamethrower (the cone) and the Wooden Bat (the swing) are then drawn in red while they're active. Visual only, for testing.
+With CustomRules, the host can tick **Show hitboxes** in the abilities window: the hidden hitboxes of Chad mode (slam, charge, shining area), Charge (the dash), the Flamethrower (the cone), the Wooden Bat (the swing), banana peels and the Mom slipper (aura and slipper) are then drawn in red while they're active. Visual only, for testing.
 
 ## Ability grid
 

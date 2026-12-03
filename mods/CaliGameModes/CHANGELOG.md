@@ -1,7 +1,8 @@
 # Changelog
 
 ## 1.1.3
-- Rotation mode: the respawn invulnerability is now always taken off the slime that got it (a player with Duplicator copies could keep it on another one).
+- Rotation mode: a slime that comes back now can't die at all for 3 seconds from the moment it reappears. Before, the 1 s invulnerability only started after its spawn animation (it could be killed during it), and water, black holes and the map's edge ignored it.
+- Football mode, online with Map Loader: starting a match no longer fails with an "index out of range" error when the host's Map Loader has no football map; football is then played on the other maps, without goals (a warning in the log says so).
 - Needs CaliSkills 1.5.4 (fixes slimes that could stay invulnerable or stuck after a respawn or a Nothing Personal Kid teleport).
 
 ## 1.1.2

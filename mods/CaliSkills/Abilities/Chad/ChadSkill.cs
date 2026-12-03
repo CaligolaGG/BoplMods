@@ -53,8 +53,19 @@ internal sealed class ChadSkill : Skill
     /// The "prefab" the game instantiates for every player that picked the skill: under the inactive prefab root, so its
     /// own Awake never runs; FixTransform.InstantiateFixed activates each clone, which registers it.
     /// </summary>
+    /// <summary>Aura farm's song (Assets/chad_aura_song.wav, the user's "gigachad-song.mp3" as 16-bit mono), or null.</summary>
+    internal static AudioClip AuraSong { get; private set; }
+
     public override GameObject CreatePrefab(NamedSpriteList abilityList)
     {
+        try
+        {
+            AuraSong = EmbeddedAssets.LoadWav("chad_aura_song.wav");
+        }
+        catch (System.Exception e)
+        {
+            Plugin.Log.LogWarning($"Chad mode: aura song not loaded: {e.Message}");
+        }
         FindThrow(abilityList);
         Sprite reference = abilityList.sprites[2].sprite;
         MoveIcons = new[]

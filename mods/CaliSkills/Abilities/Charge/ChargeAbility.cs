@@ -10,10 +10,11 @@ namespace CaliSkills.Abilities.Charge;
 
 /// <summary>
 /// Charge: an instant ability (the game keeps the slime; it only looks like the meteor, see <see cref="ChargeVisuals"/>).
-/// - Holding loads the charge for up to <see cref="ChargeSettings.MaxChargeTime"/>: like the Meteor's hold, the slime
+/// - Holding loads the charge, full after <see cref="ChargeSettings.MaxChargeTime"/>; it can be held (full) up to
+///   <see cref="ChargeSettings.HoldDuration"/> in all, then it launches by itself. Like the Meteor's hold, the slime
 ///   can't move, jump or use abilities (input suppressed) and hangs in the air (no gravity); it grows up to
 ///   <see cref="ChargeSettings.MaxGrowth"/> and points where the player aims (aim, else movement; starts at the facing).
-/// - Releasing (or a full charge) launches it that way, in a straight line, distance and knockback growing with the
+/// - Releasing (or holding too long) launches it that way, in a straight line, distance and knockback growing with the
 ///   charge. A platform in the way stops it (it lands on it). On a platform, aiming into it slides along it.
 /// - Every other player it passes through is knocked away (ragdolled, like the Magnet gun's throw) and, if they then hit
 ///   a platform fast enough, squashed (<see cref="ChargeKnocks"/>); flying things in the path are knocked away too.
@@ -128,7 +129,10 @@ public class ChargeAbility : AbilityMonoBehaviour
             Aim();
             Fix max = Fix.Max((Fix)ChargeSettings.MaxChargeTime, (Fix)0.01f);
             Charge01 = Fix.Min(Fix.One, StateTime / max);
-            if (StateTime >= max || !_player.AbilityButtonIsDown(_slot))
+            // Full after MaxChargeTime; held longer than HoldDuration (counted from the press, at least the full
+            // charge time) it goes by itself.
+            Fix hold = Fix.Max((Fix)ChargeSettings.HoldDuration, max);
+            if (StateTime >= hold || !_player.AbilityButtonIsDown(_slot))
                 Launch();
             return;
         }
@@ -137,7 +141,8 @@ public class ChargeAbility : AbilityMonoBehaviour
     }
 
     private bool CasterUsable() =>
-        _caster != null && !_caster.IsDestroyed && _caster.isActiveAndEnabled && !_caster.isInAbility && _player.IsAlive;
+        _caster != null && !_caster.IsDestroyed && _caster.isActiveAndEnabled && !_caster.isInAbility && _player.IsAlive &&
+        !Core.Interrupt.IsLocked(_caster); // a chicken / slipping on a banana: whatever was going on stops
 
     /// <summary>Points where the player aims (mouse / stick, else movement); keeps the last direction otherwise.</summary>
     private void Aim()

@@ -14,6 +14,9 @@ internal interface IRespawnMatch
 
     /// <summary>A slime is about to die (and come back): <paramref name="killerId"/> is whoever the game blames.</summary>
     void OnKilled(Player victim, int killerId);
+
+    /// <summary>Nothing may kill <paramref name="body"/> right now (e.g. just respawned), whatever the cause.</summary>
+    bool IsImmune(PlayerCollision body);
 }
 
 /// <summary>
@@ -25,23 +28,31 @@ internal static class Respawning
     internal static IRespawnMatch Current => (IRespawnMatch)FootballMatch.Current ?? RotationMatch.Current;
 
     [HarmonyPatch(typeof(PlayerCollision), nameof(PlayerCollision.killPlayer))]
+    [HarmonyPriority(Priority.First)]
     private static class NoDeaths
     {
-        private static void Prefix(PlayerCollision __instance, int killerId, bool ignoreInvulnerability)
+        private static bool Prefix(PlayerCollision __instance, int killerId, bool ignoreInvulnerability, ref bool __result)
         {
             IRespawnMatch match = Current;
             if (match == null)
-                return;
+                return true;
+            // Immortal (just respawned): no death at all, even from what ignores invulnerability.
+            if (match.IsImmune(__instance))
+            {
+                __result = false;
+                return false;
+            }
             // Only when this call really kills the slime itself: not invulnerable, and not in an ability form (the
             // form exits, then the slime is killed through here again).
             if ((__instance.IsInvulnerable && !ignoreInvulnerability) || !__instance.gameObject.activeSelf || __instance.ability != null)
-                return;
+                return true;
             Player player = PlayerHandler.Get().GetPlayer(__instance.GetPlayerId());
             if (player == null || player.RespawnPositions.Count > 0 || player.ExtraLife != ReviveStatus.NoRevive)
-                return;
+                return true;
             player.ExtraLife = ReviveStatus.permanentRevive;
             player.SpawnPosition = match.RespawnPosition(player);
             match.OnKilled(player, killerId);
+            return true;
         }
     }
 
