@@ -11,7 +11,8 @@ namespace SpawnBot;
 ///
 /// A bot is a regular <see cref="Player"/> (it must be in PlayerHandler's list: SlimeController, hits and kills
 /// all look players up by id) whose slime is created the same way the Duplicator ability creates clones
-/// (PlayerCollision.SpawnAbilityLessClone). It has no abilities and no input device, so it just stands there.
+/// (PlayerCollision.SpawnAbilityLessClone). It has no abilities and no input device; its size, movement and jumping
+/// come from the bot settings (<see cref="BotBrain"/>).
 /// </summary>
 internal static class BotSpawner
 {
@@ -68,6 +69,7 @@ internal static class BotSpawner
         slime.isAbilitylessClone = true;
         slime.ReSpawn(pos);
         slime.Spawn();
+        BotBrain.OnSpawned(bot, slime, info.isFacingRight);
 
         Plugin.Log.LogInfo($"Spawned bot P{id} (team {bot.Team}) at {pos}.");
     }
@@ -106,6 +108,7 @@ internal static class BotSpawner
         PlayerHandler.Get().PlayerList()?.RemoveAll(p => Bots.Contains(p));
         Bots.Clear();
         TemporarilyRemoved.Clear();
+        BotBrain.Clear();
     }
 
     internal static void HideBotsFromPlayerList()

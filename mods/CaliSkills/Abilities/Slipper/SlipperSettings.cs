@@ -13,7 +13,7 @@ internal static class SlipperSettings
     public static float SpeedBoost = 1.1f;
 
     [Category("Holding")]
-    [Description("Radius of the intimidating aura, in slime radii.")]
+    [Description("Radius of the intimidating aura, in slime radius.")]
     public static float AuraRadius = 12f;
 
     [Category("Holding")]

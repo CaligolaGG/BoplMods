@@ -1,0 +1,36 @@
+New skill for CaliSkills mod: [Skill name]. Cooldown [X] seconds.
+
+Activation:
+- [Press / hold / release behaviour. E.g. "Use the grenade throw animation", "instant", "hold to charge"]
+- [Can the slime move/jump while using it? Any speed boost or slowdown?]
+
+Effect:
+- [What it does, step by step]
+- [What happens to players it hits: knockback / stun / kill / slip / other]
+- [Does it affect the player using it too? (make it a parameter, default [true/false])]
+- [Limits: one per player, replaces the old one, must be picked up again, lost in water/off screen...]
+
+Tiers / charge (optional):
+1) [time range] - [effect] - [colour]
+2) [time range] - [effect] - [colour]
+[visual feedback between tiers, e.g. "flashes faster until the next tier"]
+
+Visuals:
+- I shared the sprite [file]. Remove the [white/black] background and use it as skill icon and in-game sprite.
+- [How it's held / drawn / animated / rotated]
+- [Aura, circle or other effects, e.g. "for now draw it as a gray circle"]
+
+Audio:
+- [When to play which sound file I shared, e.g. "on hit play 'file.mp3'", "loop while active"]
+
+Hitbox:
+- [Size, shape; e.g. "10% bigger than the sprite"]
+
+Parameters to expose (CustomRules stats):
+- [List anything you want to tune in game: durations, sizes, strengths, on/off options]
+
+
+Tips:
+- Attach the image or audio files in the same message, and say how to clean them up (e.g. "remove the white background").
+- Say what to reuse from existing abilities ("same knockback as the pinball", "held like the bat", "white hole logic").
+- Say "make it a parameter, default X" for anything you might want to change later.
