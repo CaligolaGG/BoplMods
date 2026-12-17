@@ -120,9 +120,18 @@ Hold to pick up **the slipper** (the grenade throw pose), release to throw it wh
 - Interrupted while holding it (an ability form, a chicken, a banana...), you drop it, harmless.
 - Cooldown: **4 seconds**, from the throw (and the slipper must be back in your hand).
 
+### God's Wrath
+
+Hold to call down **God's wrath**: your slime raises its arms (the Gust's casting pose) with a thunderbolt over its head that grows as you charge, while the thunder builds up (your ability icons move under the slime meanwhile). You stay in place while charging.
+
+- Release: **lightning bolts** strike from the sky one after the other, starting right next to you and marching to a little past the **edge of the screen** on the side you aim at (or move towards, or face). Each one comes down from the top of the screen and **stops at the first platform** it meets, so players under a platform are safe (the host can make the bolts go through platforms instead).
+- Any other player a bolt touches **dies**.
+- The longer you hold (up to **3 seconds**), the **bigger** the bolts and the **faster** they come.
+- Cooldown: **5 seconds**, from when the last bolt has struck.
+
 ## Show hitboxes
 
-With CustomRules, the host can tick **Show hitboxes** in the abilities window: the hidden hitboxes of Chad mode (slam, charge, shining area), Charge (the dash), the Flamethrower (the cone), the Wooden Bat (the swing), banana peels and the Mom slipper (aura and slipper) are then drawn in red while they're active. Visual only, for testing.
+With CustomRules, the host can tick **Show hitboxes** in the abilities window: the hidden hitboxes of Chad mode (slam, charge, shining area), Charge (the dash), the Flamethrower (the cone), the Wooden Bat (the swing), banana peels, the Mom slipper (aura and slipper) and God's Wrath's bolts are then drawn in red while they're active. Visual only, for testing.
 
 ## Ability grid
 

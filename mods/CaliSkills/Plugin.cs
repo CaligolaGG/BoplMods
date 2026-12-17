@@ -40,6 +40,7 @@ public class Plugin : BaseUnityPlugin
         SkillRegistry.Add(new Abilities.Flamethrower.FlamethrowerSkill());
         SkillRegistry.Add(new Abilities.Banana.BananaSkill());
         SkillRegistry.Add(new Abilities.Slipper.SlipperSkill());
+        SkillRegistry.Add(new Abilities.Wrath.WrathSkill());
         CustomRulesStats.RegisterIfInstalled();
 
         // Never unpatch in OnDestroy: Bopl Battle destroys the plugin GameObject before the main menu.

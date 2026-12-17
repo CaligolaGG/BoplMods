@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.5.5
+- New skill: God's Wrath (5 s cooldown). Hold to charge (the Gust's casting pose, a thunderbolt on top of your head, a loading sound), release to call lightning bolts from the sky one after the other, from you to a little past the edge of the screen on the side you aim at; each stops at the first platform it meets (can be turned off), and every other player they hit dies. The longer you held (up to 3 s), the bigger and faster the bolts. The thunderbolt over your head grows with the charge, and your ability icons move under the slime meanwhile. The bolts look like the Tesla coil's lightning, with a thunder clap each. Stats: cooldown, time for the full charge, min/max bolt size, min/max bolts per second, distance past the screen edge, stopped by platforms, spacing, how long each bolt stays.
+
 ## 1.5.4
 - New skill: Mom slipper (4 s cooldown). Hold to carry the slipper (grenade throw pose) while moving 10% faster, with an intimidating aura other players can't walk into; walking towards them pushes them away. Release to throw it: the longer you held it, the worse the hit (blue: knock, green after 1 s: stun, yellow after 3 s: kill, orange after 5 s: kill + small explosion, red after 15 s: enormous explosion that spares you); it flashes faster as the next step gets close. It sticks to the first wall it hits: touch it to get it back, or it's lost in the water / off the map. Every value is a stat.
 - Charge: Max charge time is now only the time to a full charge; a new stat, Hold duration (default 4 s, counted from the press), is how long you can hold before the slime launches by itself.
