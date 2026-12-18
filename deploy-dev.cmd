@@ -7,6 +7,12 @@ rem        deploy-dev.cmd CaliSkills (only the mods named)
 
 setlocal EnableDelayedExpansion
 cd /d "%~dp0"
+call "%~dp0check-env.cmd" || exit /b 1
+tasklist /fi "imagename eq BoplBattle.exe" 2>nul | find /i "BoplBattle.exe" >nul
+if not errorlevel 1 (
+    echo Bopl Battle is running and locks the mod files: close the game first.
+    exit /b 1
+)
 
 set "MODS=%*"
 if "%MODS%"=="" (
@@ -29,6 +35,11 @@ for %%M in (%MODS%) do (
     )
 )
 echo.
+if defined PLUGINS if not exist "%PLUGINS%" (
+    echo The mod manager profile was not found: %PLUGINS%
+    echo Install BepInEx in a Thunderstore Mod Manager / r2modman profile, then run setup.cmd -Force.
+    exit /b 1
+)
 if defined PLUGINS (
     for %%M in (%MODS%) do (
         rem The mod manager disables a mod by renaming its DLL to .dll.old: only an enabled copy matters.

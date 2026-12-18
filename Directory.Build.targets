@@ -5,12 +5,17 @@
     The folder is named "<Team>-<Mod>-dev" so it never collides with a version
     installed from Thunderstore.
   -->
+  <Target Name="CheckGameDir" BeforeTargets="ResolveAssemblyReferences;Build">
+    <Error Condition="!Exists('$(BoplManagedDir)\Assembly-CSharp.dll')"
+           Text="Bopl Battle not found at '$(BoplGameDir)'. Run setup.cmd -Force to find it, or set BoplGameDir in Directory.Build.user.props." />
+  </Target>
+
   <Target Name="DeployToProfile" AfterTargets="Build" Condition="'$(DeployToProfile)' == 'true'">
     <PropertyGroup>
       <ModDeployDir>$(BoplProfileDir)\BepInEx\plugins\$(ThunderstoreTeam)-$(AssemblyName)-dev</ModDeployDir>
     </PropertyGroup>
     <Warning Condition="!Exists('$(BoplProfileDir)\BepInEx')"
-             Text="Mod manager profile not found at '$(BoplProfileDir)'. Set BoplProfileDir in Directory.Build.user.props or build with -p:DeployToProfile=false." />
+             Text="Mod manager profile not found at '$(BoplProfileDir)'. Run setup.cmd -Force to find it, set BoplProfileDir in Directory.Build.user.props, or build with -p:DeployToProfile=false." />
     <Copy Condition="Exists('$(BoplProfileDir)\BepInEx')"
           SourceFiles="$(TargetPath);$(TargetDir)$(TargetName).pdb"
           DestinationFolder="$(ModDeployDir)"

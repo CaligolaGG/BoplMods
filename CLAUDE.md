@@ -24,7 +24,10 @@ dotnet build -c Release -p:DeployToProfile=false            # build all, no depl
 build-all.cmd [Mod ...]                                     # build + pack every mod (or the named ones) into dist/, no deploy
 deploy-dev.cmd [Mod ...]                                    # build + deploy every mod (or the named ones) as <Team>-<Mod>-dev; notes released copies still enabled (a .dll, not .dll.old)
 remove-dev.cmd [Mod ...]                                    # delete the <Team>-<Mod>-dev folders from the profile (profile/team read with dotnet msbuild -getProperty)
+setup.cmd [-Force]                                          # setup.ps1: find the game (Steam libraryfolders.vdf) and profile (Thunderstore Mod Manager / r2modman), write Directory.Build.user.props
 ```
+
+- Scripts: every `.cmd` first calls `check-env.cmd` (.NET SDK ≥ 8, runs setup.cmd if Directory.Build.user.props is missing); deploy/remove refuse while BoplBattle.exe runs (it locks the DLLs); build-all checks tcli. `.gitattributes` keeps `*.cmd`/`*.ps1` CRLF (LF-only batch files break cmd.exe; deploy-dev/remove-dev were first written with LF). `Directory.Build.targets` `CheckGameDir` errors early with a clear message when `Assembly-CSharp.dll` isn't under `BoplGameDir`.
 
 - Build single projects (`mods/<Mod>/<Mod>.csproj`). CaliGameModes' build also builds and deploys CustomRules and CaliSkills.
 - Deploy target: `%APPDATA%\Thunderstore Mod Manager\DataFolder\BoplBattle\profiles\Default\BepInEx\plugins\<Team>-<Mod>-dev\`

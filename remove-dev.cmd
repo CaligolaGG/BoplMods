@@ -6,6 +6,12 @@ rem        remove-dev.cmd CaliSkills (only the mods named)
 
 setlocal EnableDelayedExpansion
 cd /d "%~dp0"
+call "%~dp0check-env.cmd" || exit /b 1
+tasklist /fi "imagename eq BoplBattle.exe" 2>nul | find /i "BoplBattle.exe" >nul
+if not errorlevel 1 (
+    echo Bopl Battle is running and locks the mod files: close the game first.
+    exit /b 1
+)
 
 set "MODS=%*"
 if "%MODS%"=="" (

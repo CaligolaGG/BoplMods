@@ -7,6 +7,13 @@ rem        build-all.cmd CaliSkills (only the mods named)
 
 setlocal EnableDelayedExpansion
 cd /d "%~dp0"
+call "%~dp0check-env.cmd" || exit /b 1
+rem Packing the zips needs Thunderstore's CLI (tcli).
+where tcli >nul 2>nul
+if errorlevel 1 if not exist "%USERPROFILE%\.dotnet\tools\tcli.exe" (
+    echo tcli ^(Thunderstore CLI^) is not installed. Install it with:  dotnet tool install -g tcli
+    exit /b 1
+)
 
 set "MODS=%*"
 if "%MODS%"=="" (

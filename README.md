@@ -17,7 +17,9 @@ New to modding? Read [TUTORIAL.md](TUTORIAL.md).
 | `tools/dnSpyEx` | GUI decompiler + debugger | downloaded |
 | `tools/UnityExplorer` | in-game inspector of scenes/objects | downloaded (not installed in profile) |
 
-Paths differ on another PC? Copy `Directory.Build.user.props.example` to `Directory.Build.user.props` and edit it.
+On a new PC, run `setup.cmd` once (the `.cmd` scripts do it by themselves the first time): it finds Bopl Battle in your Steam libraries and the mod manager profile (Thunderstore Mod Manager or r2modman, `Default` first), and writes `Directory.Build.user.props` (git-ignored). Run `setup.cmd -Force` to detect again, or edit that file by hand (see `Directory.Build.user.props.example`).
+
+The scripts check the .NET SDK (8 or newer), that the game is closed before deploying (it locks the mod files), and that `tcli` is installed for packing (`dotnet tool install -g tcli`).
 
 ## Everyday workflow
 
